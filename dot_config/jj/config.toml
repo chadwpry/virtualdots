@@ -1,0 +1,15 @@
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
+
+[ui]
+paginate = "never"
+
+[user]
+name  = "Chad W Pry"
+email = "chad.pry@gmail.com"
+
+[[scope]]
+when.repositories = []
+
+# [scope.user]
+# name  = "name"
+# email = "email"

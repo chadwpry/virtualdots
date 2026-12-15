@@ -1,0 +1,6 @@
+[user]
+  name = Chad W Pry
+  email = chad@my-personal-email
+
+[includeIf "hasconfig:remote.*.url:git@github.com:repository/**"]
+  path = config-example

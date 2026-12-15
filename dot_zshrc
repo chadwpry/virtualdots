@@ -1,0 +1,29 @@
+export DO_NOT_TRACK=true
+export EDITOR="nvim"
+export GH_TELEMETRY=false
+export HOMEBREW_BIN="/opt/homebrew/bin"
+export XDG_CONFIG_HOME="$HOME/.config"
+
+export PATH="$HOMEBREW_BIN:$PATH"
+
+autoload -Uz compinit
+compinit
+
+compdef _make make
+
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh)"
+elif [[ -x "$HOME/.local/bin/mise" ]]; then
+  eval "$("$HOME/.local/bin/mise" activate zsh)"
+fi
+
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
+
+# if [[ -r "$HOME/.config/zsh/podman-docker.zsh" ]]; then
+#   source "$HOME/.config/zsh/podman-docker.zsh"
+# fi
+
+# # Pi
+# export PATH="/Users/cpry/.local/share/mise/installs/node/26.7.0/bin:$PATH"
