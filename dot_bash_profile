@@ -1,0 +1,4 @@
+# Login shells (the default for macOS terminals) read this file, not ~/.bashrc.
+if [[ -r "$HOME/.bashrc" ]]; then
+  source "$HOME/.bashrc"
+fi

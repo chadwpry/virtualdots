@@ -1,0 +1,34 @@
+# Mirrors dot_zshrc as closely as bash allows.
+
+# Non-interactive shells (scp, rsync, `bash -c`) stop here.
+[[ $- == *i* ]] || return
+
+export DO_NOT_TRACK=true
+export EDITOR="nvim"
+export GH_TELEMETRY=false
+export HOMEBREW_BIN="/opt/homebrew/bin"
+export XDG_CONFIG_HOME="$HOME/.config"
+
+export PATH="$HOMEBREW_BIN:$PATH"
+
+# Equivalent of zsh's compinit: load bash-completion (brew install bash-completion@2).
+# It ships completion for make, covering zsh's `compdef _make make`.
+if [[ -r "${HOMEBREW_BIN%/bin}/etc/profile.d/bash_completion.sh" ]]; then
+  source "${HOMEBREW_BIN%/bin}/etc/profile.d/bash_completion.sh"
+elif [[ -r /usr/share/bash-completion/bash_completion ]]; then
+  source /usr/share/bash-completion/bash_completion
+fi
+
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate bash)"
+elif [[ -x "$HOME/.local/bin/mise" ]]; then
+  eval "$("$HOME/.local/bin/mise" activate bash)"
+fi
+
+if command -v fzf >/dev/null 2>&1; then
+  eval "$(fzf --bash)"
+fi
+
+# if [[ -r "$HOME/.config/bash/podman-docker.bash" ]]; then
+#   source "$HOME/.config/bash/podman-docker.bash"
+# fi
